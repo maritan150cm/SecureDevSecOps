@@ -28,6 +28,17 @@ pipeline {
             }
         }
 
+        stage('Pruebas DAST (OWASP ZAP)') {
+            steps {
+                echo 'Ejecutando escaneo dinamico automatizado con OWASP ZAP...'
+                sh '''
+                    docker run --rm -v "${WORKSPACE}:/zap/wrk/:rw" -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+                    -t http://host.docker.internal:5000/?input=test \
+                    -r zap_report.html || true
+                '''
+            }
+        }
+
         stage('Despliegue (Deploy)') {
             steps {
                 echo 'Desplegando contenedor en entorno de producción...'
