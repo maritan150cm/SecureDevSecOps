@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('app_8py.html',
 </div><!--header-->
 <div class="contents">
 
-<p>Aplicación web inicial de SecureDev (Versión Vulnerable - Línea Base).  
+<p>Aplicación web de SecureDev (Versión Mitigada y Segura).  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
@@ -122,7 +122,7 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a149eb92716c1084a935e04a8d95f7347" id="r_a149eb92716c1084a935e04a8d95f7347"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceapp.html#a149eb92716c1084a935e04a8d95f7347">app.index</a> ()</td></tr>
-<tr class="memdesc:a149eb92716c1084a935e04a8d95f7347"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ruta principal de la aplicación.  <br /></td></tr>
+<tr class="memdesc:a149eb92716c1084a935e04a8d95f7347"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ruta principal de la aplicación con mitigación XSS.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -131,8 +131,8 @@ Variables</h2></td></tr>
 <tr class="memitem:ae996542be63ac459a38531f7c2dd0a49" id="r_ae996542be63ac459a38531f7c2dd0a49"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespaceapp.html#ae996542be63ac459a38531f7c2dd0a49">app.port</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Aplicación web inicial de SecureDev (Versión Vulnerable - Línea Base). </p>
-<p>Contiene una ruta principal que refleja entrada de usuario sin sanitizar (XSS Reflejado). </p>
+<div class="textblock"><p>Aplicación web de SecureDev (Versión Mitigada y Segura). </p>
+<p>Se aplicó sanitización de caracteres HTML mediante markupsafe.escape y cabeceras de seguridad HTTP para mitigar XSS Reflejado (CWE-79). </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
