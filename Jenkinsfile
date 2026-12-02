@@ -17,7 +17,7 @@ pipeline {
         stage('Pruebas (Test)') {
             steps {
                 echo 'Ejecutando pruebas unitarias...'
-                sh 'docker run --rm ${IMAGE_NAME}:latest pytest'
+                sh 'docker run --rm ${IMAGE_NAME}:latest python -m pytest'
             }
         }
 
