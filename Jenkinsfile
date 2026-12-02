@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "securedev-app"
+        CONTAINER_NAME = "securedev-prod"
+    }
+
+    stages {
+        stage('Construcción (Build)') {
+            steps {
+                echo 'Construyendo imagen Docker de SecureDev...'
+                sh 'docker build -t ${IMAGE_NAME}:latest .'
+            }
+        }
+
+        stage('Pruebas (Test)') {
+            steps {
+                echo 'Ejecutando pruebas unitarias...'
+                sh 'docker run --rm ${IMAGE_NAME}:latest pytest'
+            }
+        }
+
+        stage('Despliegue (Deploy)') {
+            steps {
+                echo 'Desplegando contenedor en entorno de producción...'
+                sh '''
+                    docker stop ${CONTAINER_NAME} || true
+                    docker rm ${CONTAINER_NAME} || true
+                    docker run -d --name ${CONTAINER_NAME} -p 5000:5000 ${IMAGE_NAME}:latest
+                '''
+            }
+        }
+    }
+}
