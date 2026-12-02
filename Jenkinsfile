@@ -21,6 +21,13 @@ pipeline {
             }
         }
 
+        stage('Revision de Seguridad SAST') {
+            steps {
+                echo 'Ejecutando analisis estatico de seguridad con Bandit...'
+                sh 'docker run --rm ${IMAGE_NAME}:latest bandit -r app/ || true'
+            }
+        }
+
         stage('Despliegue (Deploy)') {
             steps {
                 echo 'Desplegando contenedor en entorno de producción...'
