@@ -3,3 +3,4 @@ Werkzeug==2.0.1
 pytest
 bandit
 prometheus-flask-exporter
+Flask-Limiter==2.6.3
