@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespaceapp.h
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a149eb92716c1084a935e04a8d95f7347" id="r_a149eb92716c1084a935e04a8d95f7347"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a149eb92716c1084a935e04a8d95f7347">index</a> ()</td></tr>
-<tr class="memdesc:a149eb92716c1084a935e04a8d95f7347"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ruta principal de la aplicación con mitigación XSS.  <br /></td></tr>
+<tr class="memdesc:a149eb92716c1084a935e04a8d95f7347"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ruta principal con sanitización XSS y cabeceras HTTP seguras.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -139,9 +139,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ruta principal de la aplicación con mitigación XSS. </p>
-<dl class="section return"><dt>Returns</dt><dd>Response Respuesta HTTP con entrada escapada y cabeceras de seguridad. </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>MITIGACIÓN (CWE-79): Uso de escape() para neutralizar etiquetas &lt;script&gt;. </dd></dl>
+<p>Ruta principal con sanitización XSS y cabeceras HTTP seguras. </p>
+<dl class="section return"><dt>Returns</dt><dd>Response Respuesta HTTP endurecida. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>MITIGACIÓN (CWE-79 / CWE-693 / CWE-1021 / CWE-497): Escapado de entrada y políticas estrictas de contenido, origen, caché y marco. </dd></dl>
 
 </div>
 </div>
